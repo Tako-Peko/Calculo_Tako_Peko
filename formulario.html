@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Préstamo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        nav { 
+            padding: 20px; 
+            text-align: center; 
+            border-bottom: 1px solid #eee; 
+            background-color: #fff; /* Asegura fondo blanco limpio */
+        }
+        nav a { 
+            margin: 0 15px; 
+            text-decoration: none; 
+            color: #555; 
+            font-size: 0.9em; 
+            font-family: 'Segoe UI', sans-serif;
+        }
+        nav a:hover {
+            color: #000; /* Efecto sutil al pasar el mouse */
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html#inicio">Inicio</a>
+    <a href="index.html#nosotros">Nosotros</a>
+    <a href="index.html#servicios">Servicios</a>
+    <a href="index.html#contacto">Contacto</a>
+    <a href="login.html" style="color: #007bff;">Acceso</a>
+</nav>
+
+<div class="container mt-4" style="max-width: 350px;">
+
+    <h3 class="mb-3 text-center" style="font-family: 'Segoe UI', sans-serif;">Calculadora de Préstamo</h3>
+
+    <form id="info" method="POST" action="informacion.php">
+
+        <div class="mb-2">
+            <label for="monto" class="form-label mb-1">Monto</label>
+            <input 
+                type="number"
+                id="monto"
+                name="monto"
+                class="form-control form-control-sm"
+                required>
+        </div>
+
+        <div class="mb-2">
+            <label for="plazo" class="form-label mb-1">Plazos (meses)</label>
+            <input 
+                type="number"
+                id="plazo"
+                name="plazo"
+                class="form-control form-control-sm"
+                required>
+        </div>
+
+        <div class="d-flex gap-1 mb-2">
+            <button 
+                type="button"
+                class="btn btn-light border w-50 btn-sm"
+                onclick="uno()">
+                Calcular
+            </button>
+
+            <button 
+                type="button"
+                class="btn btn-light border w-50 btn-sm"
+                onclick="limpiar()">
+                Limpiar
+            </button>
+        </div>
+
+        <div class="mb-3">
+            <label for="pagos" class="form-label mb-1">Pagos</label>
+            <input 
+                type="text"
+                id="pagos"
+                name="pagos"
+                class="form-control form-control-sm"
+                readonly>
+        </div>
+
+        <button 
+            type="submit"
+            name="Boton"
+            class="btn btn-secondary w-100 btn-sm">
+            Solicitar
+        </button>
+
+    </form>
+
+</div>
+
+<script type="text/javascript">
+
+    function uno() {
+        multiplicar();
+    }
+
+    function multiplicar() {
+        let a1 = 0.0258620689655172; 
+        
+        let c1 = parseFloat(document.getElementById("monto").value);
+        let b1 = parseFloat(document.getElementById("plazo").value);
+
+        if (isNaN(c1) || isNaN(b1) || b1 <= 0) {
+            alert("Por favor, ingrese un monto y plazo válidos.");
+            return;
+        }
+
+        let ra = (a1 * Math.pow(1 + a1, b1) * c1) / (Math.pow(1 + a1, b1) - 1);
+        let r = ra.toFixed(2);
+
+        document.getElementById("pagos").value = Math.round(r);
+    }
+
+    function limpiar() {
+        document.getElementById("monto").value = "";
+        document.getElementById("plazo").value = "";
+        document.getElementById("pagos").value = "";
+    }
+
+</script>
+
+</body>
+</html>
